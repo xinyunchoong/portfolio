@@ -108,6 +108,7 @@
   .section-num{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--accent);margin:0 0 6px;}
   h2{font-size:24px;font-weight:700;letter-spacing:-0.01em;margin:0;}
   .lede{color:var(--ink-soft);font-size:16px;max-width:68ch;}
+  #about .lede{font-weight:700;}
 
   /* EXPERIENCE */
   .xp-item{
@@ -118,8 +119,8 @@
   .xp-item:first-child{padding-top:0;}
   .xp-date{font-family:'JetBrains Mono',monospace;font-size:12.5px;color:var(--ink-faint);padding-top:2px;}
   .xp-role{font-size:16px;font-weight:700;margin:0 0 2px;}
-  .xp-org{font-size:14.5px;color:var(--accent);font-weight:600;margin:0 0 10px;}
-  .xp-item ul{margin:0;padding-left:18px;color:var(--ink-soft);font-size:14.5px;}
+  .xp-org{font-size:14.5px;color:var(--accent);font-weight:700;margin:0 0 10px;}
+  .xp-item ul{margin:0;padding-left:18px;color:var(--ink-soft);font-size:14.5px;font-weight:700;}
   .xp-item li{margin-bottom:5px;}
   @media (max-width:640px){
     .xp-item{grid-template-columns:1fr;gap:6px;}
@@ -142,6 +143,11 @@
   .proj-meta{font-size:12.5px;color:var(--ink-faint);margin:0 0 10px;font-family:'JetBrains Mono',monospace;}
   .proj-card p{font-size:14.5px;color:var(--ink-soft);margin:0 0 12px;}
   .proj-tags{margin-top:10px;}
+  .proj-link{
+    display:inline-flex;align-items:center;gap:5px;margin-top:14px;
+    font-size:13px;font-weight:600;color:var(--accent);text-decoration:none;
+  }
+  .proj-link:hover{text-decoration:underline;}
 
   /* SKILLS */
   .skill-groups{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
@@ -153,7 +159,7 @@
   .pill-row{display:flex;flex-wrap:wrap;gap:8px;}
   .pill{
     font-size:13.5px;padding:6px 13px;border-radius:999px;border:1px solid var(--line);
-    background:var(--surface);color:var(--ink);
+    background:var(--surface);color:var(--ink);font-weight:700;
   }
 
   /* EDUCATION */
@@ -162,8 +168,8 @@
   .edu-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline;}
   .edu-degree{font-size:15.5px;font-weight:700;margin:0;}
   .edu-date{font-family:'JetBrains Mono',monospace;font-size:12.5px;color:var(--ink-faint);}
-  .edu-org{color:var(--accent);font-size:14px;font-weight:600;margin:2px 0 6px;}
-  .edu-item p{font-size:14px;color:var(--ink-soft);margin:0;}
+  .edu-org{color:var(--accent);font-size:14px;font-weight:700;margin:2px 0 6px;}
+  .edu-item p{font-size:14px;color:var(--ink-soft);margin:0;font-weight:700;}
 
   /* CONTACT / FOOTER */
   footer{padding:56px 0 44px;text-align:center;}
@@ -189,7 +195,6 @@
         <li><a href="#projects">Projects</a></li>
         <li><a href="#skills">Skills</a></li>
         <li><a href="#education">Education</a></li>
-        <li><a href="#contact">Contact</a></li>
       </ul>
     </nav>
     <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
@@ -230,10 +235,8 @@
       <h2>About</h2>
     </div>
     <p class="lede">
-      I'm a Master's student in Data Science at the University of Amsterdam, coming from a quantitative
-      psychology background. I like translating messy, real-world data — manufacturing sensor logs, classroom
-      schedules, client KPIs — into models and dashboards that people actually act on. Recent work spans
-      predictive modelling, time-series anomaly detection, and NLP/computer vision projects in Python and R.
+      Detail-oriented Data Scientist with experience in predictive modelling, statistical analysis, and data
+      visualization, turning data into actionable business insights.
     </p>
   </section>
 
@@ -310,33 +313,37 @@
         <div class="proj-tags">
           <span class="proj-tag">R</span><span class="proj-tag">Statistical Modelling</span>
         </div>
+        <a class="proj-link" href="https://github.com/xinyunchoong/teacher-activity-student-engagement" target="_blank" rel="noopener">View code →</a>
       </div>
 
       <div class="proj-card">
         <p class="proj-meta">NLP · TEXT CLASSIFICATION</p>
         <h3>Tweet Offensive / Neutral Classifier</h3>
-        <p>Built an NLP pipeline in R using tidytext, text2vec and glmnet for text pre-processing and feature extraction. Achieved 88% classification accuracy on labelled tweet data.</p>
+        <p>Built an NLP pipeline in R using tidytext and glmnet for text pre-processing and feature extraction. Achieved 88% classification accuracy on labelled tweet data.</p>
         <div class="proj-tags">
           <span class="proj-tag">R</span><span class="proj-tag">tidytext</span><span class="proj-tag">glmnet</span>
         </div>
+        <a class="proj-link" href="https://github.com/xinyunchoong/tweet-offensive-classifier" target="_blank" rel="noopener">View code →</a>
       </div>
 
       <div class="proj-card">
         <p class="proj-meta">COMPUTER VISION</p>
         <h3>Emotion Detection from Images</h3>
-        <p>Developed an image-based classification model in R using Keras and TensorFlow with a pre-trained CNN architecture, fine-tuned on the FER dataset. Achieved 85% test accuracy for emotion recognition.</p>
+        <p>Built a facial-emotion classifier in R using engineered image features (HOG, pixel-histogram statistics, edge detection) evaluated across LDA, Random Forest, boosted trees, and SVM. Best model (polynomial SVM) reached 98.8% cross-validated accuracy across four emotion classes.</p>
         <div class="proj-tags">
-          <span class="proj-tag">Keras</span><span class="proj-tag">TensorFlow</span><span class="proj-tag">CNN</span>
+          <span class="proj-tag">R</span><span class="proj-tag">SVM</span><span class="proj-tag">HOG Features</span>
         </div>
+        <a class="proj-link" href="https://github.com/xinyunchoong/emotion-detection" target="_blank" rel="noopener">View code →</a>
       </div>
 
       <div class="proj-card">
         <p class="proj-meta">CONVERSATIONAL AI</p>
         <h3>Empathetic Chatbot</h3>
-        <p>Built a context-aware conversational agent using Hugging Face Transformers and PyTorch, fine-tuned to generate empathetic, context-sensitive responses and validated on 100+ conversational prompts.</p>
+        <p>Built a sequence-to-sequence chatbot in TensorFlow/Keras using an LSTM encoder-decoder with pre-trained Word2Vec embeddings. Evaluated response empathy via human ratings (ICC = 0.74) benchmarked against ChatGPT.</p>
         <div class="proj-tags">
-          <span class="proj-tag">PyTorch</span><span class="proj-tag">Hugging Face</span><span class="proj-tag">NLP</span>
+          <span class="proj-tag">TensorFlow</span><span class="proj-tag">Keras</span><span class="proj-tag">LSTM</span>
         </div>
+        <a class="proj-link" href="https://github.com/xinyunchoong/empathetic-chatbot" target="_blank" rel="noopener">View code →</a>
       </div>
 
     </div>
@@ -354,20 +361,21 @@
         <div class="pill-row">
           <span class="pill">Python</span><span class="pill">R</span><span class="pill">SQL</span>
           <span class="pill">Tableau</span><span class="pill">Excel</span><span class="pill">GitHub</span>
+          <span class="pill">Machine Learning</span>
         </div>
       </div>
       <div class="skill-group">
         <h4>Ways of Working</h4>
         <div class="pill-row">
           <span class="pill">Analytical</span><span class="pill">Detail-oriented</span>
-          <span class="pill">Collaborative</span><span class="pill">Client-facing communication</span>
+          <span class="pill">Collaborative</span>
         </div>
       </div>
       <div class="skill-group">
         <h4>Languages Spoken</h4>
         <div class="pill-row">
-          <span class="pill">English — Native</span><span class="pill">Dutch — Elementary</span>
-          <span class="pill">Mandarin — Elementary</span><span class="pill">Malay — Elementary</span>
+          <span class="pill">English — Native</span>
+          <span class="pill">Mandarin — Conversational</span><span class="pill">Malay — Elementary</span>
         </div>
       </div>
     </div>
@@ -415,19 +423,6 @@
       <p class="edu-org">Tenby International School Setia Eco Park</p>
     </div>
   </section>
-
-  <!-- CONTACT -->
-  <footer id="contact">
-    <p class="section-num mono">06</p>
-    <h2>Let's talk</h2>
-    <p class="lede">Open to data analyst, data scientist, and AI/ML roles. Reach out — I'd love to hear about what you're working on.</p>
-    <div class="contact-row">
-      <a class="btn btn-primary" href="mailto:xinyunchoongg@gmail.com">✉️ xinyunchoongg@gmail.com</a>
-      <a class="btn btn-ghost" href="https://github.com/xinyunchoong" target="_blank" rel="noopener">GitHub</a>
-      <a class="btn btn-ghost" href="https://www.linkedin.com/in/xin-yun-choong-b05957241" target="_blank" rel="noopener">LinkedIn</a>
-    </div>
-    <p class="copyright mono">© 2026 Xin Yun Choong · Kuala Lumpur, Malaysia</p>
-  </footer>
 
 </main>
 
