@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Xin Yun Choong — Data Scientist</title>
+<meta name="description" content="Xin Yun Choong — Data Scientist & AI/ML Engineer. Predictive modelling, data visualization, Python & R.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#fbfbfa;
+    --surface:#ffffff;
+    --ink:#16181d;
+    --ink-soft:#565c66;
+    --ink-faint:#8b909a;
+    --line:#e6e7ea;
+    --accent:#1f6f5c;
+    --accent-soft:#e6f2ee;
+    --accent-ink:#123f34;
+    --radius:14px;
+    --maxw:920px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  .mono{font-family:'JetBrains Mono',monospace;}
+  a{color:inherit;}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px;}
+
+  /* NAV */
+  header.nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(251,251,250,0.85);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{
+    max-width:var(--maxw);margin:0 auto;padding:16px 24px;
+    display:flex;align-items:center;justify-content:space-between;
+  }
+  .nav-name{font-weight:700;font-size:15px;letter-spacing:-0.01em;text-decoration:none;}
+  .nav-links{display:flex;gap:28px;list-style:none;margin:0;padding:0;}
+  .nav-links a{
+    text-decoration:none;color:var(--ink-soft);font-size:14px;font-weight:500;
+    transition:color .15s ease;
+  }
+  .nav-links a:hover{color:var(--ink);}
+  .nav-toggle{display:none;background:none;border:none;cursor:pointer;padding:6px;}
+  .nav-toggle span{display:block;width:22px;height:2px;background:var(--ink);margin:5px 0;}
+
+  @media (max-width:640px){
+    .nav-links{
+      position:fixed;top:57px;left:0;right:0;
+      background:var(--surface);border-bottom:1px solid var(--line);
+      flex-direction:column;gap:0;padding:8px 24px;
+      transform:translateY(-8px);opacity:0;pointer-events:none;
+      transition:all .18s ease;
+    }
+    .nav-links.open{transform:translateY(0);opacity:1;pointer-events:auto;}
+    .nav-links a{display:block;padding:12px 0;border-bottom:1px solid var(--line);}
+    .nav-links li:last-child a{border-bottom:none;}
+    .nav-toggle{display:block;}
+  }
+
+  /* HERO */
+  .hero{padding:72px 0 56px;}
+  .hero-inner{display:flex;align-items:center;gap:36px;flex-wrap:wrap;}
+  .avatar{
+    width:112px;height:112px;border-radius:50%;flex-shrink:0;
+    background:linear-gradient(135deg,var(--accent),#2d9c80);
+    display:flex;align-items:center;justify-content:center;
+    color:#fff;font-family:'JetBrains Mono',monospace;font-size:34px;font-weight:600;
+    overflow:hidden;border:3px solid var(--surface);box-shadow:0 2px 14px rgba(0,0,0,0.08);
+  }
+  .avatar img{width:100%;height:100%;object-fit:cover;display:none;}
+  .hero-text{flex:1;min-width:260px;}
+  .eyebrow{
+    font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--accent);
+    letter-spacing:0.02em;margin:0 0 10px;
+  }
+  h1{font-size:clamp(30px,4.4vw,44px);font-weight:800;letter-spacing:-0.02em;margin:0 0 10px;line-height:1.08;}
+  .tagline{font-size:17px;color:var(--ink-soft);margin:0 0 20px;max-width:56ch;}
+  .hero-meta{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;color:var(--ink-faint);margin-bottom:22px;}
+  .hero-meta span{display:inline-flex;align-items:center;gap:6px;}
+  .cta-row{display:flex;flex-wrap:wrap;gap:10px;}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:10px 18px;border-radius:999px;font-size:14px;font-weight:600;
+    text-decoration:none;border:1px solid transparent;transition:all .15s ease;
+  }
+  .btn-primary{background:var(--ink);color:#fff;}
+  .btn-primary:hover{background:#000;}
+  .btn-ghost{border-color:var(--line);color:var(--ink);background:var(--surface);}
+  .btn-ghost:hover{border-color:var(--accent);color:var(--accent);}
+
+  /* SECTIONS */
+  section{padding:52px 0;border-top:1px solid var(--line);}
+  .section-head{margin-bottom:32px;}
+  .section-num{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--accent);margin:0 0 6px;}
+  h2{font-size:24px;font-weight:700;letter-spacing:-0.01em;margin:0;}
+  .lede{color:var(--ink-soft);font-size:16px;max-width:68ch;}
+
+  /* EXPERIENCE */
+  .xp-item{
+    display:grid;grid-template-columns:150px 1fr;gap:20px;padding:22px 0;
+    border-bottom:1px solid var(--line);
+  }
+  .xp-item:last-child{border-bottom:none;padding-bottom:0;}
+  .xp-item:first-child{padding-top:0;}
+  .xp-date{font-family:'JetBrains Mono',monospace;font-size:12.5px;color:var(--ink-faint);padding-top:2px;}
+  .xp-role{font-size:16px;font-weight:700;margin:0 0 2px;}
+  .xp-org{font-size:14.5px;color:var(--accent);font-weight:600;margin:0 0 10px;}
+  .xp-item ul{margin:0;padding-left:18px;color:var(--ink-soft);font-size:14.5px;}
+  .xp-item li{margin-bottom:5px;}
+  @media (max-width:640px){
+    .xp-item{grid-template-columns:1fr;gap:6px;}
+  }
+
+  /* PROJECTS */
+  .proj-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;}
+  @media (max-width:700px){.proj-grid{grid-template-columns:1fr;}}
+  .proj-card{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:22px;transition:transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+  }
+  .proj-card:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(20,30,25,0.06);border-color:#d7dbe0;}
+  .proj-tag{
+    display:inline-block;font-family:'JetBrains Mono',monospace;font-size:11px;
+    color:var(--accent-ink);background:var(--accent-soft);padding:3px 9px;border-radius:999px;
+    margin:0 6px 6px 0;
+  }
+  .proj-card h3{font-size:16.5px;margin:2px 0 4px;font-weight:700;}
+  .proj-meta{font-size:12.5px;color:var(--ink-faint);margin:0 0 10px;font-family:'JetBrains Mono',monospace;}
+  .proj-card p{font-size:14.5px;color:var(--ink-soft);margin:0 0 12px;}
+  .proj-tags{margin-top:10px;}
+
+  /* SKILLS */
+  .skill-groups{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+  @media (max-width:700px){.skill-groups{grid-template-columns:1fr;}}
+  .skill-group h4{
+    font-family:'JetBrains Mono',monospace;font-size:12.5px;color:var(--ink-faint);
+    text-transform:uppercase;letter-spacing:0.06em;margin:0 0 12px;font-weight:600;
+  }
+  .pill-row{display:flex;flex-wrap:wrap;gap:8px;}
+  .pill{
+    font-size:13.5px;padding:6px 13px;border-radius:999px;border:1px solid var(--line);
+    background:var(--surface);color:var(--ink);
+  }
+
+  /* EDUCATION */
+  .edu-item{padding:18px 0;border-bottom:1px solid var(--line);}
+  .edu-item:last-child{border-bottom:none;}
+  .edu-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline;}
+  .edu-degree{font-size:15.5px;font-weight:700;margin:0;}
+  .edu-date{font-family:'JetBrains Mono',monospace;font-size:12.5px;color:var(--ink-faint);}
+  .edu-org{color:var(--accent);font-size:14px;font-weight:600;margin:2px 0 6px;}
+  .edu-item p{font-size:14px;color:var(--ink-soft);margin:0;}
+
+  /* CONTACT / FOOTER */
+  footer{padding:56px 0 44px;text-align:center;}
+  footer h2{margin-bottom:10px;}
+  footer .lede{margin:0 auto 26px;}
+  .contact-row{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-bottom:34px;}
+  .copyright{font-size:12.5px;color:var(--ink-faint);}
+
+  @media print{
+    header.nav,.cta-row{display:none;}
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a href="#" class="nav-name mono">XC_</a>
+    <nav>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#about">About</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- HERO -->
+  <section class="hero" style="border-top:none;">
+    <div class="hero-inner">
+      <div class="avatar">
+        <img src="photo.jpg" alt="Xin Yun Choong" style="display:block;">
+      </div>
+      <div class="hero-text">
+        <p class="eyebrow mono">DATA SCIENTIST · AI &amp; ML ENGINEER</p>
+        <h1>Xin Yun Choong</h1>
+        <p class="tagline">Detail-oriented data scientist with hands-on experience building predictive algorithms, forecasting models, and data visualization dashboards — from manufacturing analytics to NLP and computer vision.</p>
+        <div class="hero-meta">
+          <span>📍 Kuala Lumpur, Malaysia</span>
+          <span>✉️ xinyunchoongg@gmail.com</span>
+        </div>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="mailto:xinyunchoongg@gmail.com">Get in touch</a>
+          <a class="btn btn-ghost" href="https://github.com/xinyunchoong" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn btn-ghost" href="https://www.linkedin.com/in/xin-yun-choong-b05957241" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="section-head">
+      <p class="section-num mono">01</p>
+      <h2>About</h2>
+    </div>
+    <p class="lede">
+      I'm a Master's student in Data Science at the University of Amsterdam, coming from a quantitative
+      psychology background. I like translating messy, real-world data — manufacturing sensor logs, classroom
+      schedules, client KPIs — into models and dashboards that people actually act on. Recent work spans
+      predictive modelling, time-series anomaly detection, and NLP/computer vision projects in Python and R.
+    </p>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="section-head">
+      <p class="section-num mono">02</p>
+      <h2>Experience</h2>
+    </div>
+
+    <div class="xp-item">
+      <div class="xp-date mono">Feb 2026 – Jun 2026</div>
+      <div>
+        <p class="xp-role">AI &amp; Machine Learning Intern</p>
+        <p class="xp-org">University of Amsterdam</p>
+        <ul>
+          <li>Engineered a predictive algorithm in Python to optimise classroom assignments, reducing scheduling conflicts by an estimated 37%</li>
+          <li>Structured the project using the CRISP-DM lifecycle, including stakeholder interviews and translating business requirements into model features</li>
+          <li>Delivered a final recommendation report on space usage patterns, directly influencing room allocation for the next semester</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="xp-item">
+      <div class="xp-date mono">Oct 2025</div>
+      <div>
+        <p class="xp-role">Data Analyst Consultant</p>
+        <p class="xp-org">Algebrakit</p>
+        <ul>
+          <li>Reconciled and explored complex client data, identifying three inaccurate metric definitions and proposing revised measurement methodologies</li>
+          <li>Developed a visualised key-insights dashboard that directly informed the client's KPI redesign</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="xp-item">
+      <div class="xp-date mono">Sep 2025</div>
+      <div>
+        <p class="xp-role">Data Analyst</p>
+        <p class="xp-org">Prowise NL</p>
+        <ul>
+          <li>Designed an interactive Tableau dashboard to visualise correlations between 10+ instructional variables and student grade improvement</li>
+          <li>Identified individual feedback frequency as the primary driver of grade improvement</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="xp-item">
+      <div class="xp-date mono">Jul 2024 – Aug 2025</div>
+      <div>
+        <p class="xp-role">Operations Analyst Intern · Data Science Intern</p>
+        <p class="xp-org">AIC Ingredients Sdn Bhd.</p>
+        <ul>
+          <li>Analysed time-series manufacturing data, detecting anomalies using R and reducing unplanned downtime by an estimated 13%</li>
+          <li>Built forecasting models to optimise production planning, improving batch scheduling accuracy by an estimated 19%</li>
+          <li>Processed large datasets and ran statistical analyses to support data-driven business decisions</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="section-head">
+      <p class="section-num mono">03</p>
+      <h2>Data Analytics Projects</h2>
+    </div>
+    <div class="proj-grid">
+
+      <div class="proj-card">
+        <p class="proj-meta">JAN 2026 · COLLAB WITH PROWISE</p>
+        <h3>Teacher Activity &amp; Student Engagement</h3>
+        <p>Applied statistical modelling to show teacher activity is positively associated with student ability (p &lt; 0.01); delivered actionable classroom strategy recommendations directly to Prowise's product team.</p>
+        <div class="proj-tags">
+          <span class="proj-tag">R</span><span class="proj-tag">Statistical Modelling</span>
+        </div>
+      </div>
+
+      <div class="proj-card">
+        <p class="proj-meta">NLP · TEXT CLASSIFICATION</p>
+        <h3>Tweet Offensive / Neutral Classifier</h3>
+        <p>Built an NLP pipeline in R using tidytext, text2vec and glmnet for text pre-processing and feature extraction. Achieved 88% classification accuracy on labelled tweet data.</p>
+        <div class="proj-tags">
+          <span class="proj-tag">R</span><span class="proj-tag">tidytext</span><span class="proj-tag">glmnet</span>
+        </div>
+      </div>
+
+      <div class="proj-card">
+        <p class="proj-meta">COMPUTER VISION</p>
+        <h3>Emotion Detection from Images</h3>
+        <p>Developed an image-based classification model in R using Keras and TensorFlow with a pre-trained CNN architecture, fine-tuned on the FER dataset. Achieved 85% test accuracy for emotion recognition.</p>
+        <div class="proj-tags">
+          <span class="proj-tag">Keras</span><span class="proj-tag">TensorFlow</span><span class="proj-tag">CNN</span>
+        </div>
+      </div>
+
+      <div class="proj-card">
+        <p class="proj-meta">CONVERSATIONAL AI</p>
+        <h3>Empathetic Chatbot</h3>
+        <p>Built a context-aware conversational agent using Hugging Face Transformers and PyTorch, fine-tuned to generate empathetic, context-sensitive responses and validated on 100+ conversational prompts.</p>
+        <div class="proj-tags">
+          <span class="proj-tag">PyTorch</span><span class="proj-tag">Hugging Face</span><span class="proj-tag">NLP</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="section-head">
+      <p class="section-num mono">04</p>
+      <h2>Skills</h2>
+    </div>
+    <div class="skill-groups">
+      <div class="skill-group">
+        <h4>Languages &amp; Tools</h4>
+        <div class="pill-row">
+          <span class="pill">Python</span><span class="pill">R</span><span class="pill">SQL</span>
+          <span class="pill">Tableau</span><span class="pill">Excel</span><span class="pill">GitHub</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h4>Ways of Working</h4>
+        <div class="pill-row">
+          <span class="pill">Analytical</span><span class="pill">Detail-oriented</span>
+          <span class="pill">Collaborative</span><span class="pill">Client-facing communication</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h4>Languages Spoken</h4>
+        <div class="pill-row">
+          <span class="pill">English — Native</span><span class="pill">Dutch — Elementary</span>
+          <span class="pill">Mandarin — Elementary</span><span class="pill">Malay — Elementary</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education">
+    <div class="section-head">
+      <p class="section-num mono">05</p>
+      <h2>Education &amp; Certificates</h2>
+    </div>
+
+    <div class="edu-item">
+      <div class="edu-top">
+        <p class="edu-degree">MSc Data Science</p>
+        <p class="edu-date mono">Sep 2025 – Jul 2026</p>
+      </div>
+      <p class="edu-org">University of Amsterdam</p>
+      <p>Modules: Big Data Analytics, Behavioural Data Science Toolbox, Psychometrics, Deep Learning in Python. Thesis: <em>Proposing a Lasso-based approach to Detecting Violations of Measurement Invariance: A Comparison Between Traditional and Machine Learning Methods.</em></p>
+    </div>
+
+    <div class="edu-item">
+      <div class="edu-top">
+        <p class="edu-degree">BSc Psychology — Quantitative Research Methods</p>
+        <p class="edu-date mono">Sep 2022 – Jul 2025</p>
+      </div>
+      <p class="edu-org">University of Amsterdam</p>
+      <p>Modules: Latent Variable Models, Multivariate Statistics and Machine Learning, Simulation Models, Methods and Statistics. Thesis: <em>Gamification of the Stop Signal Paradigm.</em> Graduated First-Class equivalent.</p>
+    </div>
+
+    <div class="edu-item">
+      <div class="edu-top">
+        <p class="edu-degree">Data Analyst Career Accelerator</p>
+        <p class="edu-date mono">Nov 2025 – Jun 2026</p>
+      </div>
+      <p class="edu-org">London School of Economics</p>
+      <p>Data cleaning, exploratory &amp; descriptive analytics; worked with OpenWeather data to identify weather-related variables affecting tourist attraction footfall.</p>
+    </div>
+
+    <div class="edu-item">
+      <div class="edu-top">
+        <p class="edu-degree">Cambridge A-Levels — Psychology, Biology, Mathematics (3 A*)</p>
+        <p class="edu-date mono">Sep 2020 – Jul 2022</p>
+      </div>
+      <p class="edu-org">Tenby International School Setia Eco Park</p>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <footer id="contact">
+    <p class="section-num mono">06</p>
+    <h2>Let's talk</h2>
+    <p class="lede">Open to data analyst, data scientist, and AI/ML roles. Reach out — I'd love to hear about what you're working on.</p>
+    <div class="contact-row">
+      <a class="btn btn-primary" href="mailto:xinyunchoongg@gmail.com">✉️ xinyunchoongg@gmail.com</a>
+      <a class="btn btn-ghost" href="https://github.com/xinyunchoong" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn btn-ghost" href="https://www.linkedin.com/in/xin-yun-choong-b05957241" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+    <p class="copyright mono">© 2026 Xin Yun Choong · Kuala Lumpur, Malaysia</p>
+  </footer>
+
+</main>
+
+<script>
+  const toggle = document.getElementById('navToggle');
+  const links = document.getElementById('navLinks');
+  toggle.addEventListener('click', () => links.classList.toggle('open'));
+  links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => links.classList.remove('open')));
+</script>
+
+</body>
+</html>
